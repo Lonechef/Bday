@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 21st Birthday, Ayu 🌹</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --rose:#c9667a;--blush:#f5d0d8;--deep:#6b2737;--gold:#d4a853;--cream:#fdf6f0;--petal:#f9e8ec
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream);font-family:'Cormorant Garamond',serif;
+  color:var(--deep);overflow-x:hidden;
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='4' fill='%23c9667a' opacity='.7'/%3E%3C/svg%3E") 10 10,auto
+}
+
+/* PETALS */
+.petals-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.petal{position:absolute;top:-60px;animation:fall linear infinite;opacity:.5}
+@keyframes fall{
+  0%{transform:translateY(-60px) rotate(0deg) translateX(0);opacity:0}
+  10%{opacity:.6}90%{opacity:.4}
+  100%{transform:translateY(110vh) rotate(720deg) translateX(60px);opacity:0}
+}
+
+/* HERO */
+.hero{
+  position:relative;z-index:1;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:2rem;
+  background:radial-gradient(ellipse at 50% 0%,#fce4ec 0%,var(--cream) 70%)
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1' fill='%23c9667a' opacity='.15'/%3E%3C/svg%3E") repeat;
+  pointer-events:none
+}
+.crown{font-size:3rem;animation:float 3s ease-in-out infinite;margin-bottom:.5rem}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.subtitle{
+  font-family:'Tenor Sans',sans-serif;font-size:.78rem;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--rose);margin-bottom:1rem;opacity:0;animation:fadeUp 1s .3s forwards
+}
+.hero h1{
+  font-size:clamp(4rem,14vw,9rem);font-weight:300;font-style:italic;line-height:.9;
+  color:var(--deep);opacity:0;animation:fadeUp 1s .6s forwards
+}
+.hero h1 span{color:var(--rose)}
+.age-badge{
+  margin-top:1.5rem;display:inline-block;border:1.5px solid var(--gold);
+  padding:.5rem 2.5rem;font-family:'Tenor Sans',sans-serif;
+  font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);
+  opacity:0;animation:fadeUp 1s 1s forwards
+}
+.hearts-row{margin-top:2rem;font-size:1.6rem;letter-spacing:.4rem;opacity:0;animation:fadeUp 1s 1.3s forwards}
+.hearts-row span{animation:pulse 1.5s ease-in-out infinite;display:inline-block}
+.hearts-row span:nth-child(2){animation-delay:.2s}
+.hearts-row span:nth-child(3){animation-delay:.4s}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.scroll-hint{
+  position:absolute;bottom:2rem;font-family:'Tenor Sans',sans-serif;font-size:.65rem;
+  letter-spacing:.3em;text-transform:uppercase;color:var(--rose);opacity:.6;
+  animation:bounce 2s infinite
+}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* DIVIDER */
+.divider{position:relative;z-index:1;text-align:center;padding:1.5rem 0;font-size:1.8rem;letter-spacing:.8rem;color:var(--rose);opacity:.6}
+
+/* SECTIONS */
+section{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:4rem 2rem}
+.section-label{
+  font-family:'Tenor Sans',sans-serif;font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1rem;display:block
+}
+
+/* LETTER */
+.letter-box{background:white;border:1px solid #f0d5d8;padding:3rem 3.5rem;position:relative;box-shadow:0 8px 40px rgba(201,102,122,.08)}
+.letter-box::before{content:'❝';font-size:6rem;color:var(--blush);position:absolute;top:-1.5rem;left:2rem;font-family:Georgia,serif;line-height:1}
+.letter-box p{font-size:1.35rem;line-height:1.9;font-style:italic;font-weight:300;color:#5a2230}
+.letter-sign{margin-top:2rem;text-align:right;font-size:1.1rem;color:var(--rose)}
+
+/* FLOATIES */
+.floaties{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin:2rem 0}
+.floaty-item{
+  font-size:3.5rem;animation:wobble 2s ease-in-out infinite;display:inline-block;
+  filter:drop-shadow(0 4px 8px rgba(201,102,122,.3))
+}
+.floaty-item:nth-child(2){animation-delay:.3s}.floaty-item:nth-child(3){animation-delay:.6s}
+.floaty-item:nth-child(4){animation-delay:.9s}.floaty-item:nth-child(5){animation-delay:1.2s}
+.floaty-item:nth-child(6){animation-delay:1.5s}.floaty-item:nth-child(7){animation-delay:1.8s}
+@keyframes wobble{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+
+/* GIF GRID */
+.gifs-section{text-align:center}
+.gifs-section h2{font-size:clamp(2rem,5vw,3.5rem);font-weight:300;font-style:italic;margin-bottom:.5rem}
+.gifs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+@media(max-width:600px){.gifs-grid{grid-template-columns:repeat(2,1fr)}}
+.gif-frame{
+  border:1px solid #f0d5d8;overflow:hidden;background:white;padding:.6rem;
+  box-shadow:0 4px 20px rgba(201,102,122,.1);
+  transition:transform .3s ease,box-shadow .3s
+}
+.gif-frame:hover{transform:translateY(-6px) rotate(1deg);box-shadow:0 12px 40px rgba(201,102,122,.25)}
+.gif-caption{font-size:.72rem;letter-spacing:.15em;color:var(--rose);margin-top:.4rem;font-family:'Tenor Sans',sans-serif;text-transform:uppercase}
+
+/* ANIMATED CARDS */
+.card-scene{
+  width:100%;aspect-ratio:1;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;border-radius:2px
+}
+
+/* Card 1 – rose rain */
+.card-rain{background:linear-gradient(160deg,#1a0025,#3d0030,#6b0040)}
+.raindrop{position:absolute;top:-10%;font-size:1.4rem;animation:rainDown linear infinite}
+@keyframes rainDown{0%{top:-10%;opacity:0;transform:rotate(0deg) scale(.8)}15%{opacity:1}85%{opacity:.9}100%{top:110%;opacity:0;transform:rotate(360deg) scale(1.1)}}
+
+/* Card 2 – beating heart */
+.card-pulse{background:radial-gradient(circle at 50% 40%,#ff80ab,#d81b60,#880e4f)}
+.heart-main{font-size:5rem;animation:heartPulse 1s ease-in-out infinite;filter:drop-shadow(0 0 20px rgba(255,100,150,.8))}
+@keyframes heartPulse{0%,100%{transform:scale(1)}14%{transform:scale(1.25)}28%{transform:scale(1.05)}42%{transform:scale(1.18)}56%{transform:scale(1)}}
+.ring{position:absolute;border-radius:50%;border:2px solid rgba(255,180,200,.5);animation:ringOut 1.4s ease-out infinite}
+.ring:nth-child(2){width:90px;height:90px;animation-delay:0s}
+.ring:nth-child(3){width:130px;height:130px;animation-delay:.3s}
+.ring:nth-child(4){width:170px;height:170px;animation-delay:.6s}
+@keyframes ringOut{0%{transform:scale(.5);opacity:.8}100%{transform:scale(1.4);opacity:0}}
+
+/* Card 3 – teddy sparkle */
+.card-teddy{background:linear-gradient(135deg,#fff8e1,#fff3e0,#ffe0b2)}
+.teddy{font-size:4.5rem;animation:teddyDance 1.5s ease-in-out infinite;filter:drop-shadow(0 6px 12px rgba(0,0,0,.15));z-index:2}
+@keyframes teddyDance{0%,100%{transform:translateY(0) rotate(-8deg) scale(1)}25%{transform:translateY(-18px) rotate(0deg) scale(1.1)}50%{transform:translateY(-8px) rotate(8deg) scale(1.05)}75%{transform:translateY(-14px) rotate(2deg) scale(1.08)}}
+.twinkle{position:absolute;font-size:1.2rem;animation:twinkleAnim ease-in-out infinite}
+@keyframes twinkleAnim{0%,100%{opacity:0;transform:scale(0) rotate(0deg)}50%{opacity:1;transform:scale(1.3) rotate(180deg)}}
+
+/* Card 4 – orbit roses */
+.card-orbit{background:linear-gradient(135deg,#0d0010,#1a0030,#2d0045)}
+.orbit-wrap{position:relative;width:140px;height:140px}
+.orbit-petal{
+  position:absolute;top:50%;left:50%;font-size:1.3rem;
+  animation:orbitSpin 5s linear infinite;
+  transform-origin:-50px 0;margin-top:-.65rem
+}
+@keyframes orbitSpin{from{rotate:var(--a)}to{rotate:calc(var(--a) + 360deg)}}
+.center-glow{font-size:2.5rem;position:absolute;animation:glowPulse 2s ease-in-out infinite;filter:drop-shadow(0 0 15px gold)}
+@keyframes glowPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 10px gold)}50%{transform:scale(1.2);filter:drop-shadow(0 0 25px gold)}}
+
+/* Card 5 – firework */
+.card-firework{background:linear-gradient(160deg,#000005,#0a001a,#15002a)}
+.spark{position:absolute;font-size:1.6rem;animation:sparkPop ease-in-out infinite}
+@keyframes sparkPop{0%,100%{transform:scale(0) rotate(0deg);opacity:0}40%,60%{transform:scale(1.3) rotate(180deg);opacity:1}80%{transform:scale(.8) rotate(320deg);opacity:.6}}
+.num21{position:absolute;bottom:12px;font-family:'Tenor Sans',sans-serif;font-size:.9rem;letter-spacing:.4em;color:#ffd700;text-transform:uppercase;text-shadow:0 0 10px gold}
+
+/* Card 6 – candles */
+.card-candle{background:linear-gradient(160deg,#1a0a00,#3d1a00,#5c2a00)}
+.candle-wrap{display:flex;gap:12px;align-items:flex-end;z-index:2}
+.candle-stick{display:flex;flex-direction:column;align-items:center;gap:2px}
+.flame-anim{font-size:1.8rem;animation:flameDance .3s ease-in-out infinite alternate}
+@keyframes flameDance{0%{transform:scale(1) rotate(-4deg)}100%{transform:scale(1.1) rotate(4deg)}}
+.stick{width:10px;height:40px;background:linear-gradient(to bottom,#e91e63,#ad1457,#880e4f);border-radius:3px;box-shadow:0 0 8px rgba(233,30,99,.6)}
+.wax-drip{width:14px;height:8px;background:rgba(233,30,99,.4);border-radius:0 0 8px 8px;margin-top:-2px}
+.glow-under{position:absolute;bottom:0;width:100%;height:60%;background:radial-gradient(ellipse at 50% 100%,rgba(255,150,50,.2),transparent);pointer-events:none}
+
+/* QR SECTION */
+.playlist-section{text-align:center}
+.playlist-section h2{font-size:clamp(2rem,5vw,3.5rem);font-weight:300;font-style:italic}
+.playlist-sub{font-family:'Tenor Sans',sans-serif;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--rose);margin-top:.4rem;display:block}
+.qr-wrapper{
+  margin:2.5rem auto 0;width:270px;background:white;
+  border:1px solid #f0d5d8;padding:2rem;
+  box-shadow:0 8px 40px rgba(201,102,122,.15);position:relative
+}
+.qr-wrapper::before,.qr-wrapper::after{content:'🌹';position:absolute;font-size:1.6rem;top:-14px}
+.qr-wrapper::before{left:10px}.qr-wrapper::after{right:10px}
+#qrcode-container{display:flex;justify-content:center;margin-bottom:.8rem}
+#qrcode-container canvas,#qrcode-container img{border:4px solid white;box-shadow:0 0 0 1px #f0d5d8}
+.qr-label{font-family:'Tenor Sans',sans-serif;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.song-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:2rem}
+.pill{border:1px solid #f0c0c8;padding:.3rem .9rem;font-size:.75rem;letter-spacing:.15em;font-family:'Tenor Sans',sans-serif;color:var(--rose);background:white;transition:background .2s}
+.pill:hover{background:var(--petal)}
+
+/* COUNTDOWN */
+.countdown-section{text-align:center}
+.countdown-section h2{font-size:clamp(1.8rem,4vw,3rem);font-weight:300;font-style:italic}
+#countdown-display{display:flex;justify-content:center;gap:2rem;margin-top:2rem;flex-wrap:wrap}
+.cd-block{text-align:center}
+.cd-num{font-size:3.5rem;font-weight:300;line-height:1;color:var(--rose);font-style:italic}
+.cd-label{font-family:'Tenor Sans',sans-serif;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:.3rem}
+.birthday-msg{font-size:1.8rem;font-style:italic;color:var(--rose);display:none}
+
+/* MUSIC PLAYER */
+#music-player{position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999}
+#music-btn{
+  display:flex;align-items:center;gap:.5rem;background:white;
+  border:1.5px solid #f0c0c8;padding:.55rem 1.1rem;cursor:pointer;
+  font-family:'Tenor Sans',sans-serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--rose);box-shadow:0 4px 20px rgba(201,102,122,.18);
+  transition:transform .2s,box-shadow .2s
+}
+#music-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,102,122,.28)}
+#music-icon{font-size:1rem}
+#music-bars{display:flex;align-items:flex-end;gap:2px;height:14px}
+#music-bars span{display:block;width:3px;background:var(--rose);border-radius:2px;animation:bar .8s ease-in-out infinite}
+#music-bars span:nth-child(1){height:6px;animation-delay:0s}
+#music-bars span:nth-child(2){height:10px;animation-delay:.15s}
+#music-bars span:nth-child(3){height:14px;animation-delay:.3s}
+#music-bars span:nth-child(4){height:8px;animation-delay:.45s}
+@keyframes bar{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+#music-bars.paused span{animation-play-state:paused;transform:scaleY(.3)}
+
+/* FOOTER */
+footer{position:relative;z-index:1;text-align:center;padding:3rem 2rem;border-top:1px solid #f0d5d8;font-style:italic;font-size:1.1rem;color:var(--rose);background:white}
+footer .big-heart{font-size:3rem;display:block;margin-bottom:.5rem;animation:pulse 1.5s ease-in-out infinite}
+
+/* SPARKLE */
+.sparkle{position:fixed;pointer-events:none;z-index:9999;font-size:1rem;animation:sparkle-fade .8s forwards}
+@keyframes sparkle-fade{0%{opacity:1;transform:scale(1) translateY(0)}100%{opacity:0;transform:scale(.3) translateY(-20px)}}
+</style>
+</head>
+<body>
+
+<div class="petals-bg" id="petals"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="crown">👑</div>
+  <p class="subtitle">A Love Letter in the Form of a Website</p>
+  <h1>Happy<br><span>Birthday</span><br>Ayu</h1>
+  <div class="age-badge">21 Years of Magic</div>
+  <div class="hearts-row"><span>🌹</span><span>🤍</span><span>🌹</span></div>
+  <div class="scroll-hint">↓ scroll with love ↓</div>
+</div>
+
+<!-- MUSIC PLAYER -->
+<div id="music-player">
+  <button id="music-btn" onclick="toggleMusic()" title="Toggle music">
+    <span id="music-icon">🎵</span>
+    <span id="music-label">Playing for Ayu</span>
+    <span id="music-bars"><span></span><span></span><span></span><span></span></span>
+  </button>
+</div>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<!-- FLOATIES -->
+<div style="text-align:center;position:relative;z-index:1;padding:1rem 0">
+  <div class="floaties">
+    <span class="floaty-item">🧸</span><span class="floaty-item">🌸</span>
+    <span class="floaty-item">🌹</span><span class="floaty-item">🧸</span>
+    <span class="floaty-item">🌷</span><span class="floaty-item">🌸</span>
+    <span class="floaty-item">🧸</span>
+  </div>
+</div>
+
+<!-- LOVE LETTER -->
+<section>
+  <span class="section-label">A Message From the Heart</span>
+  <div class="letter-box">
+    <p>
+      My dearest Ayu,<br><br>
+      Today, the world is a little brighter because you're in it.
+      Twenty-one years of you — your laugh, your light, your everything —
+      and somehow every single day with you feels like the best one yet.<br><br>
+      I wanted to give you something that sounds like how I feel about you,
+      so I made you a playlist — 21 songs, one for every beautiful year.
+      Put on your headphones, close your eyes, and know that every single
+      note was chosen with you in mind.<br><br>
+      You deserve the whole world, and I'm going to spend every day
+      trying to give it to you. 🌹
+    </p>
+    <div class="letter-sign">With all my love, always ✦</div>
+  </div>
+</section>
+
+<div class="divider">🌸 🌸 🌸</div>
+
+<!-- GIF GALLERY -->
+<section class="gifs-section">
+  <span class="section-label">A Gallery of Sweet Things</span>
+  <h2>Just Like You 🤍</h2>
+  <div class="gifs-grid">
+
+    <!-- 1: Dark rose rain -->
+    <div class="gif-frame">
+      <div class="card-scene card-rain" id="crain">
+        <div class="raindrop" style="left:8%;animation-duration:2.2s;animation-delay:0s">🌹</div>
+        <div class="raindrop" style="left:22%;animation-duration:2.8s;animation-delay:.4s">🌸</div>
+        <div class="raindrop" style="left:38%;animation-duration:2.0s;animation-delay:.9s">🌷</div>
+        <div class="raindrop" style="left:55%;animation-duration:3.1s;animation-delay:.2s">🌹</div>
+        <div class="raindrop" style="left:70%;animation-duration:2.5s;animation-delay:.7s">💮</div>
+        <div class="raindrop" style="left:85%;animation-duration:2.3s;animation-delay:1.1s">🌸</div>
+        <div class="raindrop" style="left:15%;animation-duration:3.3s;animation-delay:1.5s">🌷</div>
+        <div class="raindrop" style="left:48%;animation-duration:2.6s;animation-delay:.5s">🌹</div>
+        <div class="raindrop" style="left:92%;animation-duration:2.1s;animation-delay:1.8s">🌸</div>
+        <div style="position:absolute;bottom:14px;font-family:'Tenor Sans',sans-serif;font-size:.65rem;letter-spacing:.3em;color:rgba(255,200,220,.7);text-transform:uppercase">Forever</div>
+      </div>
+      <div class="gif-caption">Raining Roses 🌹</div>
+    </div>
+
+    <!-- 2: Beating heart -->
+    <div class="gif-frame">
+      <div class="card-scene card-pulse">
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="heart-main">💖</div>
+        <div style="position:absolute;bottom:12px;font-family:'Tenor Sans',sans-serif;font-size:.6rem;letter-spacing:.25em;color:rgba(255,220,230,.8);text-transform:uppercase">You & Me</div>
+      </div>
+      <div class="gif-caption">All My Love 💕</div>
+    </div>
+
+    <!-- 3: Teddy with sparkles -->
+    <div class="gif-frame">
+      <div class="card-scene card-teddy">
+        <div class="twinkle" style="top:8%;left:12%;animation-duration:1.8s;animation-delay:0s">✨</div>
+        <div class="twinkle" style="top:15%;right:10%;animation-duration:1.4s;animation-delay:.5s">⭐</div>
+        <div class="twinkle" style="bottom:20%;left:8%;animation-duration:2s;animation-delay:.3s">💫</div>
+        <div class="twinkle" style="bottom:15%;right:12%;animation-duration:1.6s;animation-delay:.8s">✨</div>
+        <div class="twinkle" style="top:40%;left:5%;animation-duration:1.9s;animation-delay:1s">⭐</div>
+        <div class="teddy">🧸</div>
+      </div>
+      <div class="gif-caption">Bear Hugs 🧸</div>
+    </div>
+
+    <!-- 4: Orbiting roses -->
+    <div class="gif-frame">
+      <div class="card-scene card-orbit">
+        <div class="orbit-wrap">
+          <div class="orbit-petal" style="--a:0deg">🌹</div>
+          <div class="orbit-petal" style="--a:60deg">🌸</div>
+          <div class="orbit-petal" style="--a:120deg">🌷</div>
+          <div class="orbit-petal" style="--a:180deg">🌹</div>
+          <div class="orbit-petal" style="--a:240deg">🌸</div>
+          <div class="orbit-petal" style="--a:300deg">🌷</div>
+        </div>
+        <div class="center-glow" style="position:absolute">💛</div>
+        <div style="position:absolute;bottom:12px;font-family:'Tenor Sans',sans-serif;font-size:.6rem;letter-spacing:.3em;color:rgba(255,220,180,.7);text-transform:uppercase">Always Yours</div>
+      </div>
+      <div class="gif-caption">In Your Orbit 🌸</div>
+    </div>
+
+    <!-- 5: Fireworks -->
+    <div class="gif-frame">
+      <div class="card-scene card-firework">
+        <div class="spark" style="top:15%;left:20%;animation-duration:1.6s;animation-delay:0s;font-size:2rem">🎆</div>
+        <div class="spark" style="top:10%;left:65%;animation-duration:2s;animation-delay:.4s;font-size:1.4rem">✨</div>
+        <div class="spark" style="top:40%;left:10%;animation-duration:1.8s;animation-delay:.8s;font-size:1.6rem">🎇</div>
+        <div class="spark" style="top:35%;left:70%;animation-duration:1.5s;animation-delay:.2s;font-size:1.8rem">💥</div>
+        <div class="spark" style="top:60%;left:40%;animation-duration:2.2s;animation-delay:.6s;font-size:1.4rem">🌟</div>
+        <div class="spark" style="top:20%;left:45%;animation-duration:1.7s;animation-delay:1s;font-size:1.2rem">⭐</div>
+        <div class="spark" style="top:55%;left:75%;animation-duration:1.9s;animation-delay:1.3s;font-size:1.5rem">✨</div>
+        <div class="num21">✦ 21 ✦</div>
+      </div>
+      <div class="gif-caption">You Shine ✨</div>
+    </div>
+
+    <!-- 6: Romantic candles -->
+    <div class="gif-frame">
+      <div class="card-scene card-candle">
+        <div class="glow-under"></div>
+        <div class="candle-wrap">
+          <div class="candle-stick">
+            <div class="flame-anim" style="animation-delay:0s">🔥</div>
+            <div class="stick"></div>
+            <div class="wax-drip"></div>
+          </div>
+          <div class="candle-stick">
+            <div class="flame-anim" style="animation-delay:.15s;font-size:2.2rem">🕯️</div>
+            <div class="stick" style="height:55px;background:linear-gradient(to bottom,#ff6090,#c2185b,#880e4f)"></div>
+            <div class="wax-drip"></div>
+          </div>
+          <div class="candle-stick">
+            <div class="flame-anim" style="animation-delay:.3s">🔥</div>
+            <div class="stick"></div>
+            <div class="wax-drip"></div>
+          </div>
+        </div>
+        <div style="position:absolute;bottom:10px;font-family:'Tenor Sans',sans-serif;font-size:.6rem;letter-spacing:.3em;color:rgba(255,200,100,.7);text-transform:uppercase">Make a wish</div>
+      </div>
+      <div class="gif-caption">Make a Wish 🕯️</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<!-- MORE FLOATIES -->
+<div style="text-align:center;position:relative;z-index:1;padding:1rem 0">
+  <div class="floaties">
+    <span class="floaty-item" style="font-size:4rem">🌹</span>
+    <span class="floaty-item" style="font-size:4rem">🧸</span>
+    <span class="floaty-item" style="font-size:4rem">🌹</span>
+    <span class="floaty-item" style="font-size:4rem">🧸</span>
+    <span class="floaty-item" style="font-size:4rem">🌹</span>
+  </div>
+</div>
+
+<!-- PLAYLIST QR -->
+<section class="playlist-section">
+  <span class="section-label">Your Special Gift</span>
+  <h2>21 Songs, All for You</h2>
+  <span class="playlist-sub">A playlist curated with every piece of my heart</span>
+  <div class="qr-wrapper">
+    <div id="qrcode-container"></div>
+    <div class="qr-label">✦ Scan to play on Spotify ✦</div>
+  </div>
+  <div class="song-pills">
+    <div class="pill">Song 01</div><div class="pill">Song 02</div>
+    <div class="pill">Song 03</div><div class="pill">Song 04</div>
+    <div class="pill">Song 05</div><div class="pill">Song 06</div>
+    <div class="pill">Song 07</div><div class="pill">Song 08</div>
+    <div class="pill">Song 09</div><div class="pill">Song 10</div>
+    <div class="pill">Song 11</div><div class="pill">Song 12</div>
+    <div class="pill">Song 13</div><div class="pill">Song 14</div>
+    <div class="pill">Song 15</div><div class="pill">Song 16</div>
+    <div class="pill">Song 17</div><div class="pill">Song 18</div>
+    <div class="pill">Song 19</div><div class="pill">Song 20</div>
+    <div class="pill">Song 21 🌹</div>
+  </div>
+</section>
+
+<div class="divider">🌸 🌸 🌸</div>
+
+<!-- COUNTDOWN -->
+<section class="countdown-section">
+  <span class="section-label">Counting Every Moment</span>
+  <h2 id="countdownTitle">Until Your Special Day</h2>
+  <div id="countdown-display">
+    <div class="cd-block"><div class="cd-num" id="cd-h">00</div><div class="cd-label">Hours</div></div>
+    <div class="cd-block"><div class="cd-num" id="cd-m">00</div><div class="cd-label">Minutes</div></div>
+    <div class="cd-block"><div class="cd-num" id="cd-s">00</div><div class="cd-label">Seconds</div></div>
+  </div>
+  <p class="birthday-msg" id="bdayMsg">🎉 It's your day, Ayu! Happy 21st! 🎉</p>
+</section>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<!-- FINAL FLOATIES -->
+<div style="text-align:center;position:relative;z-index:1;padding:2rem 0">
+  <div class="floaties">
+    <span class="floaty-item">💌</span><span class="floaty-item">🌹</span>
+    <span class="floaty-item">🧸</span><span class="floaty-item">🌸</span>
+    <span class="floaty-item">💌</span><span class="floaty-item">✨</span>
+    <span class="floaty-item">🌹</span>
+  </div>
+</div>
+
+<footer>
+  <span class="big-heart">🌹</span>
+  Happy 21st, Ayu — may every wish come true.
+  <br><small style="font-family:'Tenor Sans',sans-serif;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:.5rem;display:block">Made with endless love, just for you</small>
+</footer>
+
+<script>
+// ── FALLING PETALS ──
+const petalsEl = document.getElementById('petals');
+const emojis = ['🌸','🌹','🌷','✨','💕','❀'];
+for(let i=0;i<28;i++){
+  const p=document.createElement('span');
+  p.className='petal';
+  p.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  p.style.left=Math.random()*100+'vw';
+  p.style.animationDuration=(6+Math.random()*10)+'s';
+  p.style.animationDelay=(Math.random()*12)+'s';
+  p.style.fontSize=(.8+Math.random()*1)+'rem';
+  petalsEl.appendChild(p);
+}
+
+// ── SPARKLE TRAIL ──
+const sparks=['🌸','✨','💕','🌹','⭐'];
+document.addEventListener('mousemove',(e)=>{
+  if(Math.random()>.85){
+    const s=document.createElement('div');
+    s.className='sparkle';
+    s.textContent=sparks[Math.floor(Math.random()*sparks.length)];
+    s.style.left=e.clientX+'px';
+    s.style.top=e.clientY+'px';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),800);
+  }
+});
+
+// ── QR CODE (hardcoded Spotify playlist) ──
+window.addEventListener('DOMContentLoaded', () => {
+  if(typeof QRCode !== 'undefined'){
+    new QRCode(document.getElementById('qrcode-container'),{
+      text:'https://open.spotify.com/playlist/1pearSABOkOvshZr7G3Ti1?si=ebcfcc5ea03e4c01',
+      width:200,height:200,
+      colorDark:'#6b2737',colorLight:'#ffffff',
+      correctLevel:QRCode.CorrectLevel.H
+    });
+  }
+});
+
+// ── COUNTDOWN ──
+function updateCountdown(){
+  const now=new Date();
+  // 27 Feb 2026 00:00:00 IST = UTC+5:30 = 27 Feb 2026 18:30:00 UTC previous day
+  // = Feb 26 2026 18:30 UTC
+  const bdayIST = new Date('2026-02-26T18:30:00Z'); // midnight IST Feb 27
+  const diff = bdayIST - now;
+
+  if(diff <= 0){
+    document.getElementById('countdown-display').style.display='none';
+    document.getElementById('bdayMsg').style.display='block';
+    document.getElementById('countdownTitle').textContent='🎉 Today is your day, Ayu! Happy 21st! 🎉';
+    // Launch confetti celebration
+    launchCelebration();
+    return;
+  }
+  const totalSec = Math.floor(diff / 1000);
+  const h = Math.floor(totalSec / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
+  document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+}
+
+function launchCelebration(){
+  const items=['🎉','🌹','✨','🎊','💕','🌸','🥳','⭐'];
+  for(let i=0;i<40;i++){
+    setTimeout(()=>{
+      const el=document.createElement('div');
+      el.style.cssText=`position:fixed;top:-20px;left:${Math.random()*100}vw;font-size:${1.5+Math.random()*1.5}rem;z-index:9999;pointer-events:none;animation:fall ${3+Math.random()*4}s linear forwards`;
+      el.textContent=items[Math.floor(Math.random()*items.length)];
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),7000);
+    }, i*120);
+  }
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+// ── SCROLL REVEAL ──
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}
+  });
+},{threshold:.1});
+document.querySelectorAll('section,.divider').forEach(el=>{
+  el.style.opacity='0';el.style.transform='translateY(40px)';
+  el.style.transition='opacity .8s ease,transform .8s ease';
+  observer.observe(el);
+});
+
+// ── BIRTHDAY MUSIC — soft celebratory glockenspiel feel ──
+let audioCtx=null,musicPlaying=false,musicNodes=[],masterGain=null,loopTimer=null;
+
+// Notes
+const N={
+  C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,
+  C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:784,A5:880,
+  G3:196,A3:220,B3:246.94,C3:130.81,E3:164.81,F3:174.61
+};
+
+// Happy Birthday melody — proper tune, slow & sweet, 72 BPM waltz
+// [freq, start_beat, dur_beats, vol]
+const MELODY = [
+  // "Hap-py Birth-day to you"
+  [N.G4, 0,   0.7, 0.26],
+  [N.G4, 0.8, 0.3, 0.22],
+  [N.A4, 1.2, 1.0, 0.28],
+  [N.G4, 2.4, 1.0, 0.28],
+  [N.C5, 3.6, 1.0, 0.28],
+  [N.B4, 4.8, 2.2, 0.24],
+
+  // "Hap-py Birth-day to you"
+  [N.G4, 7.5, 0.7, 0.26],
+  [N.G4, 8.3, 0.3, 0.22],
+  [N.A4, 8.7, 1.0, 0.28],
+  [N.G4, 9.9, 1.0, 0.28],
+  [N.D5, 11.1,1.0, 0.28],
+  [N.C5, 12.3,2.2, 0.24],
+
+  // "Hap-py Birth-day dear A-yu"
+  [N.G4, 15.0,0.7, 0.26],
+  [N.G4, 15.8,0.3, 0.22],
+  [N.G5, 16.2,1.0, 0.28],
+  [N.E5, 17.4,1.0, 0.26],
+  [N.C5, 18.6,0.8, 0.24],
+  [N.B4, 19.5,0.8, 0.22],
+  [N.A4, 20.4,2.0, 0.20],
+
+  // "Hap-py Birth-day to you"
+  [N.F5, 22.8,0.7, 0.26],
+  [N.F5, 23.6,0.3, 0.22],
+  [N.E5, 24.0,1.0, 0.28],
+  [N.C5, 25.2,1.0, 0.26],
+  [N.D5, 26.4,1.0, 0.24],
+  [N.C5, 27.6,3.0, 0.22],
+];
+
+// Gentle waltz-feel chord accompaniment — quiet & warm
+const CHORDS = [
+  [N.C3, 0, 6, 0.06],[N.E3, 0.1, 6, 0.05],[N.G3, 0.2, 6, 0.04],
+  [N.G3, 6, 6, 0.06],[N.B3, 6.1, 6, 0.05],[N.D4, 6.2, 6, 0.04],
+  [N.C3, 12, 6, 0.06],[N.E3, 12.1, 6, 0.05],[N.G3, 12.2, 6, 0.04],
+  [N.C3, 18, 6, 0.06],[N.F3, 18.1, 6, 0.05],[N.A3, 18.2, 6, 0.04],
+  [N.G3, 24, 6, 0.06],[N.B3, 24.1, 6, 0.05],[N.D4, 24.2, 6, 0.04],
+];
+
+// Bright glockenspiel-like high shimmer on top — the "birthday sparkle"
+const SHIMMER = [
+  [N.E5, 0.5, 0.3, 0.09],[N.G5, 1.5, 0.3, 0.08],[N.A5, 3.0, 0.3, 0.09],
+  [N.G5, 5.0, 0.3, 0.07],[N.E5, 7.0, 0.3, 0.09],[N.C5, 9.0, 0.3, 0.08],
+  [N.D5, 11.0,0.3, 0.09],[N.E5, 13.0,0.3, 0.08],[N.G5, 15.5,0.3, 0.09],
+  [N.A5, 17.0,0.3, 0.08],[N.G5, 19.5,0.3, 0.07],[N.E5, 22.0,0.3, 0.09],
+  [N.C5, 24.5,0.3, 0.08],[N.D5, 26.5,0.3, 0.09],[N.E5, 28.5,0.3, 0.07],
+];
+
+function makeReverb(ctx){
+  const c=ctx.createConvolver();
+  const len=ctx.sampleRate*2.5;
+  const b=ctx.createBuffer(2,len,ctx.sampleRate);
+  for(let ch=0;ch<2;ch++){
+    const d=b.getChannelData(ch);
+    for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.5);
+  }
+  c.buffer=b;return c;
+}
+
+function schedMusic(ctx,rev,startT){
+  const BPM=72, beat=60/BPM;
+  let last=0;
+
+  function playNote(freq, sb, db, vol, type='sine', detune=0){
+    const t=startT+sb*beat, dur=db*beat;
+    const osc=ctx.createOscillator();
+    const gn=ctx.createGain();
+    const rg=ctx.createGain();
+    osc.type=type;
+    osc.frequency.value=freq;
+    osc.detune.value=detune;
+    rg.gain.value=0.28;
+    osc.connect(gn);
+    gn.connect(masterGain);
+    gn.connect(rg); rg.connect(rev);
+    gn.gain.setValueAtTime(0,t);
+    gn.gain.linearRampToValueAtTime(vol,t+0.06);
+    gn.gain.setValueAtTime(vol,t+dur*0.55);
+    gn.gain.linearRampToValueAtTime(0,t+dur+0.35);
+    osc.start(t); osc.stop(t+dur+0.5);
+    musicNodes.push(osc);
+    last=Math.max(last,t+dur+0.5);
+  }
+
+  // Melody — warm triangle (music-box feel)
+  for(const [f,sb,db,vol] of MELODY){
+    playNote(f,sb,db,vol,'triangle');
+    playNote(f,sb,db,vol*0.15,'sine',1205); // octave shimmer
+  }
+
+  // Chords — soft sine pads
+  for(const [f,sb,db,vol] of CHORDS){
+    playNote(f,sb,db,vol,'sine');
+  }
+
+  // Shimmer — bright sine, like glockenspiel bells
+  for(const [f,sb,db,vol] of SHIMMER){
+    playNote(f,sb,db,vol,'sine');
+    playNote(f,sb,db,vol*0.4,'triangle',7); // tiny detune for sparkle
+  }
+
+  return last-startT+2;
+}
+
+function startMusic(){
+  audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  masterGain=audioCtx.createGain();
+  masterGain.gain.setValueAtTime(0,audioCtx.currentTime);
+  masterGain.gain.linearRampToValueAtTime(0.82,audioCtx.currentTime+3.5);
+  const rev=makeReverb(audioCtx);
+  const ro=audioCtx.createGain();ro.gain.value=0.38;
+  rev.connect(ro);ro.connect(audioCtx.destination);
+  masterGain.connect(audioCtx.destination);
+  musicPlaying=true;
+  function loop(){
+    musicNodes=[];
+    const dur=schedMusic(audioCtx,rev,audioCtx.currentTime+0.1);
+    loopTimer=setTimeout(loop,(dur-0.8)*1000);
+  }
+  loop();
+  document.getElementById('music-label').textContent='Playing for Ayu';
+  document.getElementById('music-bars').classList.remove('paused');
+}
+
+function stopMusic(){
+  if(loopTimer)clearTimeout(loopTimer);
+  if(masterGain){masterGain.gain.linearRampToValueAtTime(0,audioCtx.currentTime+0.6);}
+  setTimeout(()=>{
+    musicNodes.forEach(n=>{try{n.stop()}catch(e){}});
+    musicNodes=[];
+    if(audioCtx){audioCtx.close();audioCtx=null;}
+  },700);
+  musicPlaying=false;
+  document.getElementById('music-label').textContent='Play Music';
+  document.getElementById('music-icon').textContent='🔇';
+  document.getElementById('music-bars').classList.add('paused');
+}
+
+function toggleMusic(){
+  if(musicPlaying)stopMusic();
+  else{document.getElementById('music-icon').textContent='🎵';startMusic();}
+}
+
+let musicStarted=false;
+function tryAutoPlay(){
+  if(!musicStarted){
+    musicStarted=true;startMusic();
+    document.removeEventListener('click',tryAutoPlay);
+    document.removeEventListener('touchstart',tryAutoPlay);
+  }
+}
+document.addEventListener('click',tryAutoPlay);
+document.addEventListener('touchstart',tryAutoPlay);
+document.addEventListener('touchstart',tryAutoPlay);
+</script>
+</body>
+</html>
